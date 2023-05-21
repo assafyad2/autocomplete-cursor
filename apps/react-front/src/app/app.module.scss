@@ -1,0 +1,17 @@
+/* Your styles goes here. */
+body {
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+}
+
+* {
+  font-family: Arial, sans-serif !important;
+}
+
+input ~ div {
+  & > div {
+    background-color: lightblue !important;
+    border-radius: 5px !important;
+  }
+}
