@@ -1,0 +1,31 @@
+.page {
+  padding: 0 10px;
+
+  .list {
+    box-sizing: border-box;
+    list-style: none;
+    padding: 0;
+
+    > div {
+      background-color: inherit;
+      border-radius: none;
+      padding: 10px;
+      margin: 10px 0;
+    }
+  }
+
+  .autocomplete {
+    padding: 10px;
+    width: 100%;
+  }
+
+  .hide {
+    display: none;
+  }
+
+  .header {
+    font-weight: 700;
+    font-size: 30px;
+    height: auto;
+  }
+}
