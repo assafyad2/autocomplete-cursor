@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import styles from "./page.module.scss";
 import { Header, PageContent } from "../";
 import { Route, Routes, Link, useNavigate } from "react-router-dom";
@@ -13,7 +13,7 @@ export const AutoCompletePage = () => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
+  useMemo(() => {
     const resu = async () => {
       try {
         const reslt = await axios.get(
