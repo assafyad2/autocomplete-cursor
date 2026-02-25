@@ -1,2 +1,6 @@
 /node_modules
 /dist
+apps/backend/.env
+.nx/cache/
+.nx/cache/d/daemon.log
+.nx/
