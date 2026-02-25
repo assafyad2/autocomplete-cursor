@@ -8,7 +8,7 @@
 
     > div {
       background-color: inherit;
-      border-radius: none;
+      border-radius: 0;
       padding: 10px;
       margin: 10px 0;
     }
@@ -17,6 +17,7 @@
   .autocomplete {
     padding: 10px;
     width: 100%;
+    box-sizing: border-box;
   }
 
   .hide {

@@ -1,7 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { useMemo, useState } from "react";
 import styles from "./page.module.scss";
-import { Header, PageContent } from "../";
 import { Route, Routes, Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 

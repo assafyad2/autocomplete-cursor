@@ -3,8 +3,13 @@
  * This is only a minimal backend to get started.
  */
 
-import express from "express";
+import dotenv from "dotenv";
 import * as path from "path";
+
+// Load .env from backend app directory (Nx runs from workspace root)
+dotenv.config({ path: path.join(process.cwd(), "apps/backend", ".env") });
+
+import express from "express";
 import { Fields } from "./model/fields";
 import Mongoose from "mongoose";
 import cors from "cors";
@@ -65,16 +70,26 @@ app.get("/api/getAutoComplete", async ({ query }, res) => {
   }
 });
 
-Mongoose.connect(process.env.MONGO_URI);
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+  console.error(
+    "MONGO_URI is not set. Add it to apps/backend/.env or set the environment variable."
+  );
+  process.exit(1);
+}
+
+Mongoose.connect(mongoUri);
 
 const db = Mongoose.connection;
-db.on("error", console.error.bind(console, "Connection error."));
-db.once("open", function callback() {
+db.on("error", (err) => {
+  console.error("MongoDB connection error:", err);
+  process.exit(1);
+});
+db.once("open", () => {
   console.log("Connection with database succeeded.");
+  const port = process.env.PORT || 3333;
+  const server = app.listen(port, () => {
+    console.log(`Listening at http://localhost:${port}/api`);
+  });
+  server.on("error", console.error);
 });
-
-const port = process.env.PORT || 3333;
-const server = app.listen(port, () => {
-  console.log(`Listening at http://localhost:${port}/api`);
-});
-server.on("error", console.error);
